@@ -92,32 +92,54 @@ flowchart LR
 
 ## 1. Thông tin người nộp
 
-- Họ và tên: <!-- Điền -->
-- Mã học viên: <!-- Điền -->
-- Lớp: <!-- Điền -->
-- Bài đã chọn: <!-- Điền: "A · Trợ lý tư vấn buổi tối", "B · Harbor Docs" hoặc "C · tên sản phẩm của bạn" -->
-- Link Google Sheet (quyền xem): <!-- Điền: link ở chế độ ai có link cũng xem được; làm bằng Excel thì ghi "Không dùng Google Sheets" -->
+- Họ và tên: Vũ Đức Anh
+- Mã học viên: 2A202603714
+- Lớp: K5 · Track 1
+- Bài đã chọn: A · Trợ lý tư vấn buổi tối cho trung tâm tiếng Anh
+- Link Google Sheet (quyền xem): Không dùng Google Sheets; nộp [file Excel](ngay-28/3-cost-price.xlsx) đã tính lại và lưu bằng Microsoft Excel.
 
-**Ba dòng trả lời nhà đầu tư** (viết ở Trạm 6, mỗi dòng một câu, có số):
+**Ba dòng trả lời nhà đầu tư:**
 
-- Dòng 1 · Ai trả tiền, trả theo cái gì: <!-- Điền -->
-- Dòng 2 · Mỗi đơn vị có lãi không: <!-- Điền: con số chứng minh -->
-- Dòng 3 · Gặp khách ở đâu, vì sao họ tin: <!-- Điền -->
+- Dòng 1 · Ai trả tiền, trả theo cái gì: Giám đốc trung tâm chi từ ngân sách nhân sự, trả 6.000đ cho một hội thoại AI tự giải quyết, kỳ mẫu 2.100 job/tháng.
+- Dòng 2 · Mỗi đơn vị có lãi không: Chi phí 1.820,66đ/job hoàn thành, lãi gộp 4.179,34đ/job và biên 69,66%, trước CAC và chi phí cố định chung.
+- Dòng 3 · Gặp khách ở đâu, vì sao họ tin: Sales-led demo trên hộp thư Zalo OA/fanpage, budget CAC gấp 4,21 lần chi phí chốt; minh bạch phạm vi, bảng tính và các bằng chứng còn thiếu có deadline.
 
 | Phần | Ở đâu |
 |---|---|
-| Trạm 1–5 | [`ngay-28/1-who-pays.md`](ngay-28/1-who-pays.md) đến [`ngay-28/5-trust.md`](ngay-28/5-trust.md) |
-| Phép tính Trạm 3–4 | [`ngay-28/3-cost-price.xlsx`](ngay-28/3-cost-price.xlsx): tab `cost`, `price`, `channel` |
-| Trạm 6 · One-Pager | [`ngay-28/ONE-PAGER.md`](ngay-28/ONE-PAGER.md) |
-| AI log | [`ngay-28/AI_SUPPORT_LOG.md`](ngay-28/AI_SUPPORT_LOG.md) |
+| Trạm 1 · Ai trả tiền | [1-who-pays.md](ngay-28/1-who-pays.md) |
+| Trạm 2 · Value metric | [2-value-metric.md](ngay-28/2-value-metric.md), hai trang giá đã tra |
+| Trạm 3 · Chi phí và giá | [3-cost-price.md](ngay-28/3-cost-price.md) |
+| Phép tính Trạm 3–4 | [3-cost-price.xlsx](ngay-28/3-cost-price.xlsx), ba tab cost/price/channel; vùng G:L có giả định phụ và stress test |
+| Trạm 4 · Một kênh 90 ngày | [4-channel.md](ngay-28/4-channel.md) |
+| Trạm 5 · Bộ bằng chứng | [5-trust.md](ngay-28/5-trust.md) |
+| Trạm 6 · One-Pager | [ONE-PAGER.md](ngay-28/ONE-PAGER.md) |
+| Nhật ký AI | [AI_SUPPORT_LOG.md](ngay-28/AI_SUPPORT_LOG.md), khai đầy đủ phạm vi hỗ trợ |
+
+**Phạm vi bằng chứng:** Đây là bài tập với dữ kiện giả định của đề A. Containment 70% chưa phải eval riêng; kế hoạch khách hàng, giá bán, quy tắc vận hành và deadline chưa được kiểm chứng qua triển khai. Không có dữ liệu khách thật hoặc hợp đồng đã ký trong repo.
+
+**Tái tạo bảng tính (tùy chọn, không cần chạy để chấm):**
+
+```powershell
+python -X utf8 scripts/tao_bang_tinh.py
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/tinh_lai_excel.ps1
+python -X utf8 check_setup.py
+python -X utf8 scripts/tom_tat.py
+python -X utf8 scripts/kiem_nop_bai.py
+```
+
+Bước đầu điền nguồn và công thức, giữ nguyên ô xanh lá; bước hai cần Excel trên Windows để tính lại/lưu giá trị. Có thể thay bước hai bằng mở, lưu và đóng bằng Excel/LibreOffice/Google Sheets. Không chạy lại bước đầu rồi nộp ngay vì sẽ thiếu giá trị công thức đã tính. Các script chấm gốc được giữ nguyên.
 
 ## 2. Test người lạ
 
-Đưa ONE-PAGER cho một bạn khác đọc 2 phút. Bạn ấy phải trả lời được, không hỏi lại quá 3 câu: bạn bán gì, cho ai, tính tiền theo đơn vị nào; mỗi đơn vị có lãi không, con số nào chứng minh; gặp khách ở đâu, vì sao kênh đó.
+- Người đọc: Chưa có người đọc độc lập; Codex chỉ tự rà bản nháp trong cùng phiên, không thay cho bạn cùng lớp.
+- Trả lời được 3 câu mà không hỏi lại quá 3 câu: Chưa kiểm chứng bằng người thật; cần cho một bạn đọc One-Pager trong 2 phút và ghi phản hồi trước khi nộp LMS.
 
-- Người đọc: <!-- Điền: tên hoặc "bạn cùng lớp" -->
-- Trả lời được 3 câu mà không hỏi lại quá 3 câu: <!-- Điền: Có / Không -->
+Bảng dưới là **câu hỏi tự rà của AI**, không phải phản hồi của người lạ. Những sửa đổi đã thực hiện giúp trang rõ hơn; chưa tính là đã đạt mục 6b của rubric.
 
 | Câu bạn đọc hỏi lại | Bạn đã sửa gì trên ONE-PAGER |
 |---|---|
-| <!-- Điền --> | |
+| Tự rà: 70% là độ đúng hay tỷ lệ tự xử lý; đã đo thật chưa? | Ghi rõ đây là containment của tình huống A và chưa kiểm chứng. |
+| Tự rà: 6.000đ tính trên tin nhắn, lịch học thử hay cuộc tự giải quyết? | Ghi Outcome một hội thoại AI tự giải quyết; Trạm 1 có định nghĩa, loại chuyển người và quy tắc hủy job. |
+| Tự rà: 53,10% có giữ được cả biên 60% và sàn 3 × không? | Nêu riêng ngưỡng biên 53,10% và cổng sàn 63,72%, không gộp hai điều kiện. |
+
+Sau khi có người đọc thật: thay dòng người đọc, ghi kết quả Có/Không, câu hỏi nguyên ý và thay đổi tương ứng; không suy diễn kết quả từ việc script hình thức chạy thành công. Link repo vẫn cần được người học nộp trên LMS.
